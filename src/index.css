@@ -1,0 +1,105 @@
+/* src/index.css */
+
+/*
+  Theme: Aesthetic Pink & White
+  Font: Poppins Bold
+  Author: Gemini
+  Description: A clean, minimalistic, and beautiful base for the EquationBuilder application.
+*/
+
+:root {
+  --primary-pink: #EC4899;      /* A vibrant, welcoming pink */
+  --secondary-pink: #F9A8D4;  /* A softer, supporting pink */
+  --light-pink-bg: #FFF1F2;   /* A very subtle pink for backgrounds */
+  --white: #FFFFFF;
+  --text-dark: #1F2937;         /* Nearly black for high contrast */
+  --text-light: #6B7280;      /* A gentle gray for secondary text */
+  --border-color: #F3F4F6;      /* A soft border color */
+  --success: #10B981;           /* A clear, positive green */
+  --error: #EF4444;             /* A distinct, understandable red */
+  --shadow-color: rgba(236, 72, 153, 0.15); /* Soft shadow based on primary pink */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  background: url('../public/bg.png') center/cover no-repeat, var(--light-pink-bg);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 10px 40px var(--shadow-color);
+  border: 1px solid var(--border-color);
+}
+
+/* Minimalistic 3D Button Style 
+  This creates a button with a bottom "edge" that gets "pressed" on click.
+*/
+.beautiful-button {
+  position: relative;
+  border: none;
+  background: var(--primary-pink);
+  color: var(--white);
+  padding: 16px 32px;
+  font-size: 18px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  border-radius: 16px;
+  cursor: pointer;
+  outline: none;
+  transform-style: preserve-3d;
+  transition: all 0.15s cubic-bezier(.25, .8, .25, 1);
+  box-shadow: 0 6px 0 #c13a7b, 0 10px 20px var(--shadow-color);
+}
+
+.beautiful-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #c13a7b, 0 14px 25px var(--shadow-color);
+}
+
+.beautiful-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #c13a7b, 0 5px 10px var(--shadow-color);
+}
+
+.beautiful-button.secondary {
+    background: var(--white);
+    color: var(--primary-pink);
+    box-shadow: 0 6px 0 #e5e7eb, 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.beautiful-button.secondary:hover {
+    box-shadow: 0 8px 0 #e5e7eb, 0 14px 25px rgba(0,0,0,0.08);
+}
+
+.beautiful-button.secondary:active {
+    box-shadow: 0 2px 0 #e5e7eb, 0 5px 10px rgba(0,0,0,0.05);
+}
+
+
+/* General layout and typography enhancements */
+h1, h2, h3 {
+  font-weight: 700;
+}
+
+p {
+  line-height: 1.6;
+}

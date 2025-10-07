@@ -1,0 +1,82 @@
+/* src/components/FeedbackOverlay.module.css */
+/*
+  Theme: Aesthetic Pink & White
+  Component: FeedbackOverlay
+  Description: Styles for both error pop-ups and success celebrations.
+               Designed to be clear, beautiful, and non-intrusive.
+*/
+
+.errorToast {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 1000;
+    background: var(--white);
+    color: var(--error);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.2);
+    border: 2px solid var(--error);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .errorText {
+    font-weight: 700;
+  }
+  
+  .closeButton {
+    background: none;
+    border: none;
+    color: #F87171; /* red-400 */
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  
+  .closeButton:hover {
+    color: var(--error);
+  }
+  
+  .celebrationOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .successMessage {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(16, 185, 129, 0.3);
+    border: 2px solid var(--white);
+    text-align: center;
+  }
+  
+  .successTitle {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--success), #2DD4BF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  
+  .successSubtitle {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+  
+  .successSolution {
+    font-size: 2rem;
+    color: var(--text-dark);
+  }

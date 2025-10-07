@@ -1,0 +1,89 @@
+/* src/components/EquationBeam.module.css */
+/*
+  Theme: Aesthetic Pink & White
+  Component: EquationBeam
+  Description: Styles for the main visual component of the game.
+               This includes the equation display, the dynamic balance beam,
+               and feedback overlays for dropping operations.
+*/
+
+.beamContainer {
+    width: 100%;
+    max-width: 48rem; /* 768px */
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .equationDisplay {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 0 1rem;
+  }
+  
+  .equalsSign {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--secondary-pink);
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  
+  .visualBeamWrapper {
+    position: relative;
+    height: 10rem; /* 160px */
+    background: linear-gradient(135deg, var(--white), #FEF6FB); /* white to pink-50 */
+    border-radius: 20px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transition: all 0.3s ease-in-out;
+    overflow: hidden;
+  }
+  
+  .visualBeamWrapper.isOver {
+    border-color: var(--primary-pink);
+    transform: scale(1.02);
+    box-shadow: 0 0 20px var(--shadow-color);
+  }
+  
+  .visualBeamWrapper.error {
+    border-color: var(--error);
+    animation: shake 0.5s ease-in-out;
+  }
+  
+  @keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0) scale(1.02); }
+    20%, 80% { transform: translate3d(2px, 0, 0) scale(1.02); }
+    30%, 50%, 70% { transform: translate3d(-3px, 0, 0) scale(1.02); }
+    40%, 60% { transform: translate3d(3px, 0, 0) scale(1.02); }
+  }
+  
+  .dropOverlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px; /* Slightly smaller than parent */
+    background: rgba(236, 72, 153, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  
+  .solutionDisplay {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+  
+  .solutionBox {
+    display: inline-block;
+    background: linear-gradient(45deg, var(--success), #2DD4BF);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+  }
+  
+  .solutionText {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }

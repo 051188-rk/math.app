@@ -1,0 +1,148 @@
+/* src/components/Home.module.css */
+/*
+  Styles for the Home component.
+  This file creates a grand, welcoming entrance to the app.
+*/
+
+.homeContainer {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  /* Background aesthetic shapes */
+  .homeContainer::before,
+  .homeContainer::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+  }
+  
+  .homeContainer::before {
+    width: 300px;
+    height: 300px;
+    background: rgba(236, 72, 153, 0.2); /* Pink glow */
+    top: 10%;
+    left: 10%;
+    animation: float 15s ease-in-out infinite;
+  }
+  
+  .homeContainer::after {
+    width: 250px;
+    height: 250px;
+    background: rgba(139, 92, 246, 0.15); /* Purple glow */
+    bottom: 15%;
+    right: 15%;
+    animation: float 20s ease-in-out infinite reverse;
+  }
+  
+  @keyframes float {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(50px, 100px); }
+    100% { transform: translate(0, 0); }
+  }
+  
+  
+  .mainContent {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+  
+  .title {
+    font-size: 5rem;
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(45deg, var(--primary-pink), #8B5CF6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInDown 1s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .subtitle {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1) 0.2s backwards;
+  }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .howToPlayCard {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    text-align: left;
+    animation: zoomIn 1s cubic-bezier(0.25, 1, 0.5, 1) 0.4s backwards;
+  }
+  
+  @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+  }
+  
+  .howToPlayTitle {
+    font-size: 2rem;
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+  }
+  
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--text-light);
+  }
+  
+  .stepNumber {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--white);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  .footerText {
+    margin-top: 2rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+  }
+  
+  .buttonContainer {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }

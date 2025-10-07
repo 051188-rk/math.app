@@ -1,0 +1,55 @@
+/* src/components/SideDisplay.module.css */
+/*
+  Theme: Aesthetic Pink & White
+  Component: SideDisplay
+  Description: Styles for the left and right side expression displays.
+               Includes states for normal, solved, and hover.
+*/
+
+.displayWrapper {
+    position: relative;
+    flex: 1;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    border-width: 2px;
+    background-color: var(--white);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  
+  .displayWrapper:hover {
+    transform: translateY(-4px);
+    border-color: var(--secondary-pink);
+    box-shadow: 0 8px 20px var(--shadow-color);
+  }
+  
+  .displayWrapper.solved {
+    background-color: #F0FDF4; /* green-50 */
+    border-color: var(--success);
+  }
+  
+  .expressionText {
+    font-size: 2.25rem; /* 36px */
+    font-weight: 700;
+    color: var(--text-dark);
+    padding: 0 1rem;
+  }
+  
+  .solved .expressionText {
+    color: #15803D; /* green-800 */
+  }
+  
+  .sideLabel {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+  }

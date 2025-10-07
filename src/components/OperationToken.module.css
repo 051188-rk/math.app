@@ -1,0 +1,60 @@
+/* src/components/OperationToken.module.css */
+/*
+  Theme: Aesthetic Pink & White
+  Component: OperationToken
+  Description: Styles for the individual draggable operation tokens.
+               They are designed to look like satisfying, press-able buttons.
+*/
+
+.token {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 24px;
+    cursor: grab;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    user-select: none;
+    transform-style: preserve-3d;
+    transition: all 0.15s cubic-bezier(.25, .8, .25, 1);
+  }
+  
+  .token.add { background: #22C55E; box-shadow: 0 6px 0 #15803D; }
+  .token.sub { background: #EF4444; box-shadow: 0 6px 0 #B91C1C; }
+  .token.mul { background: #3B82F6; box-shadow: 0 6px 0 #1D4ED8; }
+  .token.div { background: #8B5CF6; box-shadow: 0 6px 0 #6D28D9; }
+  
+  .token:not(.dragging):hover {
+    transform: translateY(-2px) rotate(3deg);
+    box-shadow: 0 8px 0 var(--shadow-color-dark), 0 12px 20px rgba(0,0,0,0.15);
+  }
+  /* Assign dark shadow colors for each type */
+  .token.add:hover { --shadow-color-dark: #15803D; }
+  .token.sub:hover { --shadow-color-dark: #B91C1C; }
+  .token.mul:hover { --shadow-color-dark: #1D4ED8; }
+  .token.div:hover { --shadow-color-dark: #6D28D9; }
+  
+  .token:active {
+    cursor: grabbing;
+  }
+  
+  /* Dragging state */
+  .token.dragging {
+    z-index: 100;
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  
+  .symbol {
+    font-size: 2rem;
+    line-height: 1;
+  }
+  
+  .operand {
+    font-size: 1.25rem;
+    margin-top: -4px;
+  }
